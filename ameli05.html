@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos 3D Podium</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020617; /* Chuqur koinot foni */
+            font-family: 'Orbitron', sans-serif; /* Kosmik shrift uslubi */
+            perspective: 1500px;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 260px;
+            height: 380px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backface-visibility: visible;
+        }
+
+        /* 1-O'RIN: KOSMIK OLTIN (Sariq-Plazma) */
+        .gold { 
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #78350f 100%);
+            transform: rotateY(0deg) translateZ(320px);
+            color: #fff;
+            box-shadow: 0 0 50px rgba(245, 158, 11, 0.6);
+            border: 2px solid #fde68a;
+        }
+
+        /* 2-O'RIN: KOSMIK KUMUSH (Gumis-Galaktika) */
+        .silver { 
+            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #1e293b 100%);
+            transform: rotateY(120deg) translateZ(320px);
+            color: #fff;
+            box-shadow: 0 0 50px rgba(148, 163, 184, 0.5);
+            border: 2px solid #e2e8f0;
+        }
+
+        /* 3-O'RIN: KOSMIK BRONZA (Nebula-Bronza) */
+        .bronze { 
+            background: linear-gradient(135deg, #c2410c 0%, #7c2d12 50%, #450a0a 100%);
+            transform: rotateY(240deg) translateZ(320px);
+            color: #fff;
+            box-shadow: 0 0 50px rgba(194, 65, 12, 0.5);
+            border: 2px solid #f97316;
+        }
+
+        /* Effektlar */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.3), transparent);
+            border-radius: 30px;
+        }
+
+        .rank-num {
+            font-size: 60px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 40px;
+            color: #64748b;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        kbd {
+            background: #1e293b;
+            padding: 4px 10px;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carousel-container" id="carousel">
+        <div class="card gold">
+            <div class="rank-num">1</div>
+            <div>O'rin</div>
+        </div>
+        <div class="card silver">
+            <div class="rank-num">2</div>
+            <div>O'rin</div>
+        </div>
+        <div class="card bronze">
+            <div class="rank-num">3</div>
+            <div>O'rin</div>
+        </div>
+    </div>
+
+    <div class="instruction">
+        Otkiziw ushin: <kbd>←</kbd> YO'NALISH <kbd>→</kbd>
+    </div>
+
+    <script>
+        const carousel = document.getElementById('carousel');
+        let rotation = 0;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                rotation -= 120;
+                update();
+            } else if (e.key === 'ArrowLeft') {
+                rotation += 120;
+                update();
+            }
+        });
+
+        function update() {
+            carousel.style.transform = `rotateY(${rotation}deg)`;
+        }
+    </script>
+</body>
+</html>
